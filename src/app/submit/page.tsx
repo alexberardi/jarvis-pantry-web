@@ -203,7 +203,7 @@ function SubmitPageInner() {
               )}
             >
               <option value="claude">Claude (Sonnet 5.5)</option>
-              <option value="openai">GPT-4o</option>
+              <option value="openai">GPT (GPT-6.2 Sol)</option>
             </select>
             <p className="mt-1.5 text-xs text-[var(--color-text-muted)]">
               Your API key is used for one security review call, then discarded.

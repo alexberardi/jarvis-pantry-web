@@ -70,7 +70,7 @@ The Forge is a split-pane IDE for AI-powered package generation:
 
 - **Left panel**: Chat with the AI (describe what you want, iterate on changes)
 - **Right panel**: Editable code editor with CodeMirror syntax highlighting (Python, YAML, Markdown)
-- **Model selector**: 6 models (Haiku, Sonnet, Opus, GPT-4o, ChatGPT-5, Codex) with per-generation cost
+- **Model selector**: the models `GET /v1/forge/models` lists (Claude Haiku, Sonnet, Opus, Fable; GPT-6.2 Sol, GPT-6.3 Astra; Codex), with per-generation cost
 - **BYOK**: User provides their own Anthropic or OpenAI API key
 - **AST validation**: Static analysis runs on generated code before publish (green/yellow/red status)
 - **One-click publish**: Creates GitHub repo → pushes files → redirects to Submit page
