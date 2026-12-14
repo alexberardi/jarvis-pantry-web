@@ -8,6 +8,7 @@ import {
   Bot,
   Cpu,
   Download,
+  LayoutGrid,
   ExternalLink,
   Package,
   Plug,
@@ -272,6 +273,35 @@ export default function CommandDetailPage({
                 </div>
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {/* Board tiles (PACKAGE-TILES.md P8) */}
+      {!!command.board_tiles?.length && (
+        <div className="mt-8 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--color-text)]">
+            <LayoutGrid className="h-5 w-5" />
+            Board tiles
+          </h2>
+          <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+            Tiles you can put on a board in Jarvis Automation.
+          </p>
+          <div className="mt-3 space-y-2">
+            {command.board_tiles.map((t) => (
+              <div
+                key={`${t.command}.${t.id}`}
+                className="flex flex-wrap items-center gap-2 rounded border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-4 py-2.5"
+              >
+                <span className="font-medium text-[var(--color-text)]">{t.title}</span>
+                <span className="rounded-full bg-[var(--color-surface)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]">
+                  {{ value: "A value", list: "A list", status: "A status" }[t.shape]}
+                </span>
+                <span className="rounded-full bg-[var(--color-surface)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]">
+                  {t.scope === "personal" ? "Personal: each member sees their own" : "Household"}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       )}

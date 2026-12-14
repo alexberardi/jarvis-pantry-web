@@ -43,12 +43,23 @@ export interface CommandDetail extends Omit<CommandSummary, "author"> {
   license: string;
   package_type: string;
   components: PackageComponent[];
+  /** Board tiles its commands offer, as checked in review; absent from an older Pantry. */
+  board_tiles?: BoardTileInfo[];
   created_at: string | null;
   updated_at: string | null;
   security_report: SecurityReport | null;
   review_count: number;
   avg_rating: number | null;
   author: CommandAuthor | null;
+}
+
+/** A board tile a package offers (jarvis-server docs/PACKAGE-TILES.md P8). */
+export interface BoardTileInfo {
+  command: string;
+  id: string;
+  title: string;
+  shape: "value" | "list" | "status";
+  scope: "household" | "personal";
 }
 
 export interface SecurityReport {
