@@ -60,6 +60,24 @@ export interface BoardTileInfo {
   title: string;
   shape: "value" | "list" | "status";
   scope: "household" | "personal";
+  /** Sample data from the author (SDK 0.26.0), checked in review; absent without one. */
+  preview?: TilePreviewData;
+}
+
+/** A tile's sample data in its shape, as Pantry keeps it (buttons are labels only). */
+export interface TilePreviewData {
+  shape: "value" | "list" | "status";
+  value?: string;
+  label?: string;
+  icon?: string;
+  detail?: string;
+  rows?: { title: string; subtitle?: string; icon?: string }[];
+  more?: number;
+  empty?: string;
+  title?: string;
+  status?: string;
+  progress?: number;
+  buttons?: { label: string }[];
 }
 
 export interface SecurityReport {

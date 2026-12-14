@@ -26,6 +26,7 @@ import { useCommand, useVersions, useReviews } from "@/hooks/useCommands";
 import { useAuthContext } from "@/hooks/AuthContext";
 import { deleteCommand } from "@/api/pantry";
 import { cn } from "@/lib/utils";
+import TilePreview from "@/components/tiles/TilePreview";
 
 export default function CommandDetailPage({
   params,
@@ -291,15 +292,23 @@ export default function CommandDetailPage({
             {command.board_tiles.map((t) => (
               <div
                 key={`${t.command}.${t.id}`}
-                className="flex flex-wrap items-center gap-2 rounded border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-4 py-2.5"
+                className="rounded border border-[var(--color-border)] bg-[var(--color-surface-alt)] px-4 py-2.5"
               >
-                <span className="font-medium text-[var(--color-text)]">{t.title}</span>
-                <span className="rounded-full bg-[var(--color-surface)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]">
-                  {{ value: "A value", list: "A list", status: "A status" }[t.shape]}
-                </span>
-                <span className="rounded-full bg-[var(--color-surface)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]">
-                  {t.scope === "personal" ? "Personal: each member sees their own" : "Household"}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-medium text-[var(--color-text)]">{t.title}</span>
+                  <span className="rounded-full bg-[var(--color-surface)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]">
+                    {{ value: "A value", list: "A list", status: "A status" }[t.shape]}
+                  </span>
+                  <span className="rounded-full bg-[var(--color-surface)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]">
+                    {t.scope === "personal" ? "Personal: each member sees their own" : "Household"}
+                  </span>
+                </div>
+                {t.preview && (
+                  <div className="mt-3 mb-1">
+                    <TilePreview tile={t} data={t.preview} />
+                    <p className="mt-1.5 text-xs text-[var(--color-text-muted)]">Sample data from the author</p>
+                  </div>
+                )}
               </div>
             ))}
           </div>
