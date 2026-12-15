@@ -58,7 +58,7 @@ export interface BoardTileInfo {
   command: string;
   id: string;
   title: string;
-  shape: "value" | "list" | "status";
+  shape: "value" | "list" | "status" | "chart";
   scope: "household" | "personal";
   /** Sample data from the author (SDK 0.26.0), checked in review; absent without one. */
   preview?: TilePreviewData;
@@ -66,7 +66,7 @@ export interface BoardTileInfo {
 
 /** A tile's sample data in its shape, as Pantry keeps it (buttons are labels only). */
 export interface TilePreviewData {
-  shape: "value" | "list" | "status";
+  shape: "value" | "list" | "status" | "chart";
   value?: string;
   label?: string;
   icon?: string;
@@ -77,6 +77,10 @@ export interface TilePreviewData {
   title?: string;
   status?: string;
   progress?: number;
+  /** chart (SDK 0.30.0 ChartTile): points are [epoch ms, value or null]. */
+  kind?: "line" | "bar";
+  unit?: string;
+  series?: { label: string; points: [number, number | null][] }[];
   buttons?: { label: string }[];
 }
 

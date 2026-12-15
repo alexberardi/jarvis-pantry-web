@@ -1,10 +1,15 @@
 import { createElement } from "react";
+import dynamic from "next/dynamic";
 import {
   Bell, Calendar, Car, Check, Clock, Cloud, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Droplet, Home,
   Lightbulb, ListChecks, Mail, Moon, Music, Package, Printer, Puzzle, ShoppingCart, Sun, Thermometer, Timer, Truck,
   Utensils, WashingMachine, Wind, Zap, type LucideIcon,
 } from "lucide-react";
 import type { BoardTileInfo, TilePreviewData } from "@/api/pantry";
+import { chartSummary, isChartData } from "@/lib/chartOption";
+
+// ECharts loads only on listings with a chart preview.
+const ChartView = dynamic(() => import("./ChartView"), { ssr: false, loading: () => <div className="h-40 w-full" /> });
 
 /**
  * A board tile's sample data as a board draws it (jarvis-server docs/PACKAGE-TILES.md; the web
@@ -36,11 +41,11 @@ const muted = "text-[var(--color-text-muted)]";
 
 export default function TilePreview({ tile, data }: { tile: BoardTileInfo; data: TilePreviewData }) {
   // A board's small tile is about 11rem square; list tiles are wide.
-  const width = data.shape === "list" ? "w-full max-w-sm" : "w-44";
+  const width = data.shape === "list" ? "w-full max-w-sm" : data.shape === "chart" ? "w-full max-w-xl" : "w-44";
   return (
     <div
       role="img"
-      aria-label={`Preview of the ${tile.title} tile`}
+      aria-label={`Preview of the ${tile.title} tile` + (isChartData(data) ? `: ${chartSummary(tile.title, data)}` : "")}
       className={`${width} flex min-h-[11rem] flex-col justify-between gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-sm`}
     >
       <Shape title={tile.title} data={data} />
@@ -58,6 +63,14 @@ export default function TilePreview({ tile, data }: { tile: BoardTileInfo; data:
 }
 
 function Shape({ title, data }: { title: string; data: TilePreviewData }) {
+  if (data.shape === "chart") {
+    return (
+      <div className="flex min-w-0 flex-col gap-1">
+        <span className={`truncate text-sm ${muted}`}>{title}</span>
+        {isChartData(data) ? <ChartView data={data} /> : <p className={muted}>No sample chart</p>}
+      </div>
+    );
+  }
   if (data.shape === "list") {
     const rows = data.rows ?? [];
     return (
