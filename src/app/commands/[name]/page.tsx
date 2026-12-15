@@ -297,7 +297,7 @@ export default function CommandDetailPage({
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-medium text-[var(--color-text)]">{t.title}</span>
                   <span className="rounded-full bg-[var(--color-surface)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]">
-                    {{ value: "A value", list: "A list", status: "A status" }[t.shape]}
+                    {{ value: "A value", list: "A list", status: "A status", chart: "A chart" }[t.shape]}
                   </span>
                   <span className="rounded-full bg-[var(--color-surface)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]">
                     {t.scope === "personal" ? "Personal: each member sees their own" : "Household"}
